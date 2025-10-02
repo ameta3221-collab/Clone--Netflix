@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Netflix-style Landing (HTML + Tailwind)</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    /* small custom styles */
+    .bg-hero {
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1508610048659-a06a9d6a5a5a?auto=format&fit=crop&w=1770&q=80');
+      background-position: center;
+      background-size: cover;
+    }
+    /* hide scrollbar but allow scrolling */
+    .no-scrollbar::-webkit-scrollbar { display: none; } /* Safari & Chrome */
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/80 to-black/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-6">
+          <a href="#" class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-red-600 flex items-center justify-center font-bold rounded">N</div>
+            <span class=" sm:inline font-semibold tracking-wide">NetFlix</span>
+          </a>
+
+          <div class="hidden md:flex items-center space-x-4">
+            <a href="#home" class="text-sm hover:underline">Home</a>
+            <a href="#series" class="text-sm hover:underline">Series</a>
+            <a href="#movies" class="text-sm hover:underline">Movies</a>
+            <a href="#latest" class="text-sm hover:underline">New & Popular</a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button class="hidden sm:inline text-sm px-3 py-1 border border-white/20 rounded hover:bg-white/5">Kids</button>
+          <div class="hidden sm:inline">
+            <input type="text" placeholder="Search" class="bg-black/40 placeholder-gray-300 px-3 py-1 rounded text-sm focus:outline-none focus:ring-2 focus:ring-red-600 border"/>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="loginBtn" class="text-sm px-3 py-1 bg-red-600 rounded font-medium">Sign In</button>
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded hover:bg-white/5">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" class="md:hidden px-4 pb-4 hidden">
+      <div class="flex flex-col gap-2">
+        <a href="#home" class="text-sm">Home</a>
+        <a href="#series" class="text-sm">Series</a>
+        <a href="#movies" class="text-sm">Movies</a>
+        <a href="#latest" class="text-sm">New & Popular</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+ <header id="home" class="relative h-screen flex items-center">
+  <!-- Background Image -->
+  <img src="Screenshot 2025-10-03 000123.png" 
+       alt="Netflix Background" 
+       class="absolute inset-0 w-full h-full object-cover">
+
+  <!-- Transparent Overlay -->
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-6xl mx-auto px-6 py-12 text-white">
+    <h1 class="text-4xl sm:text-6xl font-extrabold mb-4">
+      Watch anywhere. Cancel anytime.
+    </h1>
+    <p class="max-w-2xl text-gray-200 mb-6">
+      Discover movies, series, and originals. Stream on your favorite devices
+    </p>
+
+    <form class="flex gap-2 max-w-md">
+      <input class="flex-1 rounded-l px-4 py-3 text-white border-2" placeholder="Enter your email" type="email" />
+      <button class="bg-red-600 px-6 py-3 rounded-r font-semibold">
+        Get Started
+      </button>
+    </form>
+  </div>
+</header>
+
+
+  <main class="mt-8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+
+    <!-- Row: Trending -->
+    <section id="trending" class="mt-8">
+      <h2 class="text-xl font-semibold mb-3">Trending Now</h2>
+      <div class="flex space-x-4 overflow-x-auto no-scrollbar pb-2">
+        <!-- card -> repeat -->
+        <!-- Use placeholder images from picsum.photos -->
+        <div class="min-w-[160px] sm:min-w-[220px] lg:min-w-[260px] relative group">
+          <img src="https://picsum.photos/400/600?random=1" class="rounded-md w-full h-[240px] object-cover" />
+          <div class="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition">
+            <button class="bg-white/90 text-black px-3 py-1 rounded font-medium">Play</button>
+          </div>
+        </div>
+
+        <div class="min-w-[160px] sm:min-w-[220px] lg:min-w-[260px] relative group">
+          <img src="https://picsum.photos/400/600?random=2" class="rounded-md w-full h-[240px] object-cover" />
+          <div class="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition">
+            <button class="bg-white/90 text-black px-3 py-1 rounded font-medium">Play</button>
+          </div>
+        </div>
+
+        <div class="min-w-[160px] sm:min-w-[220px] lg:min-w-[260px] relative group">
+          <img src="https://picsum.photos/400/600?random=3" class="rounded-md w-full h-[240px] object-cover" />
+          <div class="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition">
+            <button class="bg-white/90 text-black px-3 py-1 rounded font-medium">Play</button>
+          </div>
+        </div>
+
+        <div class="min-w-[160px] sm:min-w-[220px] lg:min-w-[260px] relative group">
+          <img src="https://picsum.photos/400/600?random=4" class="rounded-md w-full h-[240px] object-cover" />
+          <div class="absolute bottom-3 left-3 opacity-0 group-hover:opacity-100 transition">
+            <button class="bg-white/90 text-black px-3 py-1 rounded font-medium">Play</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Row: Continue Watching -->
+    <section id="continue" class="mt-10">
+      <h2 class="text-xl font-semibold mb-3">Continue Watching for you</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div class="relative">
+          <img src="https://picsum.photos/300/180?random=5" class="rounded-md w-full h-40 object-cover" />
+          <div class="absolute bottom-2 left-2 w-11/12 bg-black/50 rounded h-3">
+            <div class="bg-red-600 h-3 rounded" style="width:45%"></div>
+          </div>
+        </div>
+        <div><img src="https://picsum.photos/300/180?random=6" class="rounded-md w-full h-40 object-cover" /></div>
+        <div><img src="https://picsum.photos/300/180?random=7" class="rounded-md w-full h-40 object-cover" /></div>
+        <div><img src="https://picsum.photos/300/180?random=8" class="rounded-md w-full h-40 object-cover" /></div>
+      </div>
+    </section>
+
+    <!-- Row: Popular on N -->
+    <section id="popular" class="mt-10">
+      <h2 class="text-xl font-semibold mb-3">Popular on N</h2>
+      <div class="flex space-x-4 overflow-x-auto no-scrollbar pb-2">
+        <!-- More cards -->
+        <div class="min-w-[220px]">
+          <img src="https://picsum.photos/400/600?random=9" class="rounded-md w-full h-[300px] object-cover" />
+        </div>
+        <div class="min-w-[220px]"><img src="https://picsum.photos/400/600?random=10" class="rounded-md w-full h-[300px] object-cover" /></div>
+        <div class="min-w-[220px]"><img src="https://picsum.photos/400/600?random=11" class="rounded-md w-full h-[300px] object-cover" /></div>
+        <div class="min-w-[220px]"><img src="https://picsum.photos/400/600?random=12" class="rounded-md w-full h-[300px] object-cover" /></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-black/80 text-gray-300 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+        <div>
+          <h3 class="font-semibold mb-2">Get Help</h3>
+          <ul class="space-y-1">
+            <li>FAQ</li>
+            <li>Account</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">Social</h3>
+          <ul class="space-y-1">
+            <li>Twitter</li>
+            <li>Instagram</li>
+            <li>Facebook</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">Company</h3>
+          <ul class="space-y-1">
+            <li>About</li>
+            <li>Careers</li>
+            <li>Press</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-semibold mb-2">Legal</h3>
+          <ul class="space-y-1">
+            <li>Terms</li>
+            <li>Privacy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 text-xs text-gray-500">© 2025 NetFlix — This is a demo clone for learning purposes.</div>
+    </div>
+  </footer>
+
+  <!-- SIMPLE MODAL (LOGIN) -->
+  <div id="loginModal" class="fixed inset-0 bg-black/70 hidden items-center justify-center z-60">
+    <div class="bg-gray-900 rounded-md p-6 w-11/12 max-w-md">
+      <h3 class="text-2xl font-semibold mb-4">Sign In</h3>
+      <form class="space-y-4">
+        <input type="text" placeholder="Email or phone" class="w-full px-3 py-2 rounded bg-black/40" />
+        <input type="password" placeholder="Password" class="w-full px-3 py-2 rounded bg-black/40" />
+        <div class="flex justify-between items-center">
+          <label class="text-sm"><input type="checkbox" class="mr-2" /> Remember me</label>
+          <a href="#" class="text-sm text-red-600">Need help?</a>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" id="closeModal" class="flex-1 py-2 rounded bg-white text-black font-semibold">Sign In</button>
+          <button type="button" id="closeModal2" class="py-2 px-4 rounded border">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+</body>
+</html>
